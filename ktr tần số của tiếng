@@ -1,1 +1,136 @@
 
+#include <iostream>
+#include <string.h>
+#include <stdio.h>
+using namespace std;
+#define MAX 300
+
+void DemTieng(char s1[]);
+int myStrcmp(char s1[], char s2[]);
+int myStrlen(char s[], int k);
+void myStrcpy(char s[], int vt, char s1[], int k);
+int myStrstr(char s[], char s1[]);
+bool myStrcat(char s1[], char s2[]);
+
+int main()
+{
+	char s[MAX];
+	fgets(s,MAX,stdin);
+	if (myStrcmp(s, "") == 0)
+		cout << "Chuoi rong." << endl;
+	else
+		DemTieng(s);
+	return 0;
+}
+
+int myStrcmp(char s1[], char s2[]) { 
+	int l1 = myStrlen(s1, 0);
+	int l2 = myStrlen(s2, 0);
+
+	if ( l2 == 0 ){ 
+		if ( l1 == 0 ) return 0;
+		return -1;
+	}
+
+	int trung = 0;
+	int i = 0;
+	while (s1[i] != '\0' ) {
+		if (s1[i] == s2[0]) { 
+			trung ++;
+		}
+		i++ ;
+	}
+	return i;
+}
+
+int myStrlen(char s[], int k) { 
+	int i = 0;
+	while (s[k] != '\0' && s[k] != '\r' && s[k] != '\n') {
+		i++;
+		k++;
+	}
+	return i;
+}
+
+void myStrcpy(char s[], int vt, char s1[], int k){ 
+	int i = 0;
+	while (s[vt] != 0 && i < k) { 
+		s1[i] = s[vt];
+		i++ ;
+		vt++ ;
+	}
+	s1[i] = '\0';
+}
+
+int myStrstr(char s[], char s1[]) { 
+	int l = myStrlen(s, 0);
+	int l1 = myStrlen(s1, 0);
+
+	for (int i = 0; i <= l - l1 ; i++) { 
+		int trung = 0;
+		for (int j =0; j < l1; j++){ 
+			if( s1[j] == s[i+ j] ) { 
+				trung++;
+			}
+			else break;
+		}
+		if ( trung == l1 ) return i;
+	}
+	return -1;
+}
+
+bool myStrcat(char s1[], char s2[]) { 
+	int l1 = myStrlen(s1, 0) ;
+	int l2 = myStrlen(s2, 0) ;
+
+	for (int i = 0; i < l2 ; i++) { 
+		s1[l1 + i] = s2[i];
+	}
+	s1[l1 + l2] = '\0';
+}
+
+void DemTieng(char s1[]) {
+    int i = 0;
+    char luu[MAX][MAX];
+    int solan[MAX] = {0};
+    int soluong = 0;
+
+    while (s1[i] != '\0' && s1[i] != '\n' && s1[i] != '\r') {
+
+        while (s1[i] == ' ')
+            i++;
+
+        if (s1[i] == '\0' || s1[i] == '\n' || s1[i] == '\r')
+            break;
+
+        int bd = i;
+        while (s1[i] != ' ' && s1[i] != '\0'
+            && s1[i] != '\n' && s1[i] != '\r') {
+            i++;
+        }
+
+        char tam[MAX];
+        myStrcpy(s1, bd, tam, i - bd);
+
+        bool timThay = false;
+
+        for (int j = 0; j < soluong; j++) {
+
+            if (myStrlen(luu[j], 0) == myStrlen(tam, 0) && myStrstr(luu[j], tam) == 0) {
+                solan[j]++;
+                timThay = true;
+                break;
+            }
+        }
+
+        if (timThay == false) {
+            myStrcpy(tam, 0, luu[soluong], myStrlen(tam, 0));
+            solan[soluong] = 1;
+            soluong++;
+        }
+    }
+
+    for (int j = 0; j < soluong; j++) {
+        cout << luu[j] << ": " << solan[j] << endl;
+    }
+}
